@@ -1,0 +1,65 @@
+<!-- ...existing code... -->
+<header class="app-header">
+  <h1 class="title">🎬 Movie App</h1>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      placeholder="Search movies..."
+      [(ngModel)]="searchTerm"
+      (keyup.enter)="searchMovies()"
+    />
+    <button (click)="searchMovies()">Search</button>
+  </div>
+</header>
+
+<!-- 🔥 Auto-scrolling featured movies -->
+<div
+  class="scroll-container"
+  #scrollContainer
+  
+>
+  <div class="movie-card" *ngFor="let m of movies" [routerLink]="['/movie', m.imdbID]">
+    <img [src]="m.Poster" alt="{{ m.Title }}" />
+    <h3>{{ m.Title }}</h3>
+    <p>{{ m.Year }}</p>
+  </div>
+</div>
+
+<!-- ...existing code... -->
+<div *ngIf="searchTerm.trim() && searchedMovies.length > 0">
+  <h2>Search Results</h2>
+  <div class="grid">
+    <div class="movie-card" *ngFor="let m of searchedMovies" [routerLink]="['/movie', m.imdbID]">
+      <img [src]="m.Poster" alt="{{ m.Title }}" />
+      <h3>{{ m.Title }}</h3>
+      <p>{{ m.Year }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- ...existing code... -->
+<!-- ...existing code... -->
+<div *ngIf="!searchTerm.trim()" class="featured-section">
+  <h2>Featured Movies</h2>
+  <div class="grid">
+    <div
+      class="movie-card"
+      *ngFor="let m of movies"
+      [routerLink]="['/movie', m.imdbID]"
+    >
+      <img [src]="m.Poster" alt="{{ m.Title }}" />
+      <h3>{{ m.Title }}</h3>
+      <p>{{ m.Year }}</p>
+    </div>
+  </div>
+
+  <!-- ⏩ Pagination -->
+  <div class="pagination">
+    <button (click)="prevPage()" [disabled]="page === 1">Previous</button>
+    <span>Page {{ page }}</span>
+    <button (click)="nextPage()">Next</button>
+  </div>
+</div>
+<!-- ...existing code... -->
+

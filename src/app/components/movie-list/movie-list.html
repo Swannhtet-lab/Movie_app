@@ -1,0 +1,47 @@
+<div class="movie-container">
+  
+
+  <div *ngIf="movies.length > 0; else noMovies">
+    <div class="movies-grid">
+      <div *ngFor="let movie of movies" class="movie-card">
+        <img [src]="movie.Poster" alt="{{movie.Title}}" />
+        <h3>{{ movie.Title }}</h3>
+        <p>{{ movie.Year }}</p>
+      </div>
+    </div>
+
+    <div class="pagination">
+      <button (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+      <span>Page {{currentPage}} of {{totalPages}}</span>
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+    </div>
+  </div>
+
+  <ng-template #noMovies>
+    <p>No movies found.</p>
+  </ng-template>
+</div>
+
+
+<div class="filters">
+  <select [(ngModel)]="selectedGenre" (change)="applyFilters()">
+    <option value="">All Genres</option>
+    <option *ngFor="let g of genres" [value]="g">{{ g }}</option>
+  </select>
+
+  <select [(ngModel)]="selectedYear" (change)="applyFilters()">
+    <option value="">All Years</option>
+    <option *ngFor="let y of years" [value]="y">{{ y }}</option>
+  </select>
+
+  <button (click)="clearFilters()">Clear Filters</button>
+</div>
+
+<div class="movies-grid">
+  <div *ngFor="let movie of filteredMovies" class="movie-card">
+    <img [src]="movie.Poster" alt="{{movie.Title}}" />
+    <h3>{{ movie.Title }}</h3>
+    <p>{{ movie.Year }}</p>
+    <small>{{ movie.Genre }}</small>
+  </div>
+</div>

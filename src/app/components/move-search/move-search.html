@@ -1,0 +1,14 @@
+<div class="search-box">
+  <input [(ngModel)]="searchTerm" placeholder="Search for movies..." />
+  <button (click)="onSearch()">Search</button>
+</div>
+
+<p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<div class="movie-grid" *ngIf="Allmovies.length > 0">
+  <div class="movie-card" *ngFor="let m of Allmovies">
+    <img [src]="m.Poster" alt="{{ m.Title }}" />
+    <h3>{{ m.Title }}</h3>
+    <p>{{ m.Year }}</p>
+  </div>
+</div>
