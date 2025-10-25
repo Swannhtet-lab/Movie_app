@@ -1,6 +1,6 @@
-<!-- ...existing code... -->
+<!-- ...header and search bar... -->
 <header class="app-header">
-  <h1 class="title">🎬 Movie App</h1>
+  <h1 class="title">🎬 Fun Movie</h1>
 
   <div class="search-bar">
     <input
@@ -11,9 +11,15 @@
     />
     <button (click)="searchMovies()">Search</button>
   </div>
+
+   <!-- 🎞️ Genre Filter -->
+    <select [(ngModel)]="selectedGenre" (change)="filterByGenre()">
+      <option value="">All Genres</option>
+      <option *ngFor="let g of genres" [value]="g">{{ g }}</option>
+    </select>
 </header>
 
-<!-- 🔥 Auto-scrolling featured movies -->
+<!-- Auto-scrolling featured movies -->
 <div
   class="scroll-container"
   #scrollContainer
@@ -26,7 +32,7 @@
   </div>
 </div>
 
-<!-- ...existing code... -->
+<!-- Search Results Section -->
 <div *ngIf="searchTerm.trim() && searchedMovies.length > 0">
   <h2>Search Results</h2>
   <div class="grid">
@@ -38,14 +44,13 @@
   </div>
 </div>
 
-<!-- ...existing code... -->
-<!-- ...existing code... -->
+<!-- Featured Movies Section -->
 <div *ngIf="!searchTerm.trim()" class="featured-section">
   <h2>Featured Movies</h2>
   <div class="grid">
     <div
       class="movie-card"
-      *ngFor="let m of movies"
+      *ngFor="let m of filteredMovies"
       [routerLink]="['/movie', m.imdbID]"
     >
       <img [src]="m.Poster" alt="{{ m.Title }}" />
@@ -54,12 +59,11 @@
     </div>
   </div>
 
-  <!-- ⏩ Pagination -->
-  <div class="pagination">
+  <!-- Pagination -->
+   <div class="pagination">
     <button (click)="prevPage()" [disabled]="page === 1">Previous</button>
     <span>Page {{ page }}</span>
     <button (click)="nextPage()">Next</button>
   </div>
 </div>
-<!-- ...existing code... -->
 
